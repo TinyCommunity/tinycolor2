@@ -1,15 +1,20 @@
 # Changelog
 
+## [3.1.0] - 2026-12-08
+
+### Changed
+* Due to breaking changes at Flutter 3.27.x, older versions needs to be set a upper limit at [PR #67](https://github.com/TinyCommunity/tinycolor2/pull/67)
+
 ## [3.0.1] - 2022-09-19
 
 ### Fixed
-- Correct pubspec Flutter + Dart SDK versions at [PR #64](https://github.com/TinyCommunity/tinycolor2/pull/64)
-- Remove upper bound in pubspec Flutter + Dart SDK versions at [PR #65](https://github.com/TinyCommunity/tinycolor2/pull/65)
+* Correct pubspec Flutter + Dart SDK versions at [PR #64](https://github.com/TinyCommunity/tinycolor2/pull/64)
+* Remove upper bound in pubspec Flutter + Dart SDK versions at [PR #65](https://github.com/TinyCommunity/tinycolor2/pull/65)
 
 ## [3.0.0] - 2022-09-12
 
 ### Changed
-- Upgrade to Flutter 3.3.0 + Upgrade lint package to 1.10.0 at [PR #63](https://github.com/TinyCommunity/tinycolor2/pull/63)
+* Upgrade to Flutter 3.3.0 + Upgrade lint package to 1.10.0 at [PR #63](https://github.com/TinyCommunity/tinycolor2/pull/63)
 
 ## [2.1.0] - 2022-06-20
 
