@@ -2,18 +2,24 @@ name: cd
 
 on:
   release:
-    types:
-      - published
+    types: [published]
+
+permissions:
+  contents: read
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment: release
     steps:
-      - uses: actions/checkout@v2
-      - uses: k-paxian/dart-package-publisher@master
+      - uses: actions/checkout@v7
+      - uses: k-paxian/dart-package-publisher@v.1.6.2
         with:
-          accessToken: ${{ secrets.OAUTH_ACCESS_TOKEN }}
-          refreshToken: ${{ secrets.OAUTH_REFRESH_TOKEN }}
-          format: true
-          flutter: true
+          credentialJson: >
+            {
+              "accessToken": "${{ secrets.OAUTH_ACCESS_TOKEN }}",
+              "refreshToken": "${{ secrets.OAUTH_REFRESH_TOKEN }}",
+              "tokenEndpoint": "https://accounts.google.com/o/oauth2/token",
+              "scopes": ["openid", "https://www.googleapis.com/auth/userinfo.email"],
+              "expiration": 1599421802000
+            }
