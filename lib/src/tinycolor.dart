@@ -22,14 +22,8 @@ class TinyColor {
   }) =>
       TinyColor.fromColor(Color.fromARGB(a, r, g, b));
 
-  @Deprecated('Use TinyColor.fromHSLColor() instead.')
-  factory TinyColor.fromHSL(HSLColor hsl) => TinyColor.fromColor(hsl.toColor());
-
   factory TinyColor.fromHSLColor(HSLColor hsl) =>
       TinyColor.fromColor(hsl.toColor());
-
-  @Deprecated('Use TinyColor.fromHSVColor() instead.')
-  factory TinyColor.fromHSV(HSVColor hsl) => TinyColor.fromHSVColor(hsl);
 
   factory TinyColor.fromHSVColor(HSVColor hsv) =>
       TinyColor.fromColor(hsv.toColor());
@@ -58,13 +52,7 @@ class TinyColor {
 
   Color toColor() => Color(_color.value);
 
-  @Deprecated('Use TinyColor.toHSVColor() instead.')
-  HSVColor toHsv() => toHSVColor();
-
   HSVColor toHSVColor() => HSVColor.fromColor(_color);
-
-  @Deprecated('Use TinyColor.toHSLColor() instead.')
-  HSLColor toHsl() => HSLColor.fromColor(_color);
 
   HSLColor toHSLColor() => HSLColor.fromColor(_color);
 
