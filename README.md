@@ -12,7 +12,12 @@ import 'package:tinycolor2/tinycolor2.dart';
 
 final TinyColor tinyColor = TinyColor.fromColor(Colors.green);
 ```
+
 Now you can also use the package to extend the native `Color` class with all the same features, but simpler.
+
+### Compatibility
+
+Current `tinycolor2` is only supported up to Flutter 3.26 due to breaking changes introduced to `Color` (`v3.1.0`). We’re working on a new `v4.0.0` release for Flutter 3.27 and above.
 
 ## Constructors
 
