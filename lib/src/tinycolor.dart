@@ -13,6 +13,27 @@ class TinyColor {
 
   TinyColor.fromColor(this.originalColor) : _color = Color(originalColor.value);
 
+  factory TinyColor.from({
+    required double alpha,
+    required double red,
+    required double green,
+    required double blue,
+  }) =>
+      TinyColor.fromColor(
+        Color.from(
+          alpha: alpha,
+          red: red,
+          green: green,
+          blue: blue,
+        ),
+      );
+
+  factory TinyColor.fromARGB(int a, int r, int g, int b) =>
+      TinyColor.fromColor(Color.fromARGB(a, r, g, b));
+
+  factory TinyColor.fromRGBO(int r, int g, int b, double opacity) =>
+      TinyColor.fromColor(Color.fromRGBO(r, g, b, opacity));
+
   @Deprecated('Use TinyColor.fromColor(Color.fromARGB(a, r, g, b)) instead.')
   factory TinyColor.fromRGB({
     required int r,
@@ -51,8 +72,21 @@ class TinyColor {
     return this;
   }
 
-  TinyColor setOpacity(double opacity) {
-    _color = _color.withOpacity(opacity);
+  @Deprecated('Use TinyColor.setValues(alpha: opacity) instead.')
+  TinyColor setOpacity(double opacity) => setValues(alpha: opacity);
+
+  TinyColor setValues({
+    double? alpha,
+    double? red,
+    double? green,
+    double? blue,
+  }) {
+    _color = _color.withValues(
+      alpha: alpha,
+      red: red,
+      green: green,
+      blue: blue,
+    );
     return this;
   }
 
