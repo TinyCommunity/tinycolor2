@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:tinycolor2/src/util.dart';
 
+@Deprecated('Use HSLColor.fromColor() instead.')
 HSLColor rgbToHsl({
   required double r,
   required double g,
@@ -36,6 +37,7 @@ HSLColor rgbToHsl({
   return HSLColor.fromAHSL(1.0, h, s, l);
 }
 
+@Deprecated('Use hsl.toColor() instead.')
 Color hslToRgb(HSLColor hsl) {
   double r;
   double g;
@@ -61,6 +63,7 @@ Color hslToRgb(HSLColor hsl) {
   );
 }
 
+@Deprecated('Use HSVColor.fromColor() instead.')
 HSVColor rgbToHsv({
   required int r,
   required int g,
