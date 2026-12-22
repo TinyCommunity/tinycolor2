@@ -17,6 +17,9 @@ class TinyColor {
   factory TinyColor.fromARGB(int a, int r, int g, int b) =>
       TinyColor.fromColor(Color.fromARGB(a, r, g, b));
 
+  factory TinyColor.fromRGBO(int r, int g, int b, double opacity) =>
+      TinyColor.fromColor(Color.fromRGBO(r, g, b, opacity));
+
   @Deprecated('Use TinyColor.fromColor(Color.fromARGB(a, r, g, b)) instead.')
   factory TinyColor.fromRGB({
     required int r,
