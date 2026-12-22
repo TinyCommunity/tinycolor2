@@ -117,6 +117,9 @@ class TinyColor {
     return this;
   }
 
+  static int getAlphaFromOpacity(double opacity) =>
+      Color.getAlphaFromOpacity(opacity);
+
   Color toColor() => _color;
 
   @Deprecated('Use TinyColor.toHSVColor() instead.')
