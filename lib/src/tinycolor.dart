@@ -57,8 +57,8 @@ class TinyColor {
     return this;
   }
 
-  @Deprecated('Use TinyColor.setValues(alpha: opacity) instead.')
-  TinyColor setOpacity(double opacity) => setValues(alpha: opacity);
+  @Deprecated('Use TinyColor.withValues(alpha: opacity) instead.')
+  TinyColor setOpacity(double opacity) => withValues(alpha: opacity);
 
   @Deprecated('Use TinyColor.withValues() instead.')
   TinyColor setValues({
