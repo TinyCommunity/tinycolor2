@@ -71,19 +71,27 @@ void main() {
         ".setAlpha()",
         () {
           expect(
-            color!.setAlpha(0x00).color.alpha,
-            0x00,
+            color!.setAlpha(0x00).color.a,
+            0.0,
           );
         },
       );
       test(
         ".setOpacity()",
         () {
-          // underlying dart implementation converts the opacity value to an
-          // int, then back into a double. Thus some precision is loss.
           expect(
-            color!.setOpacity(0.5).color.opacity,
-            moreOrLessEquals(0.5, epsilon: 1e-2),
+            // ignore: deprecated_member_use_from_same_package
+            color!.setOpacity(0.5).color.a,
+            0.5,
+          );
+        },
+      );
+      test(
+        ".setValues()",
+        () {
+          expect(
+            color!.setValues(alpha: 0.5, red: 0.25).color,
+            const Color.from(alpha: 0.5, red: 0.25, green: 1.0, blue: 1.0),
           );
         },
       );
