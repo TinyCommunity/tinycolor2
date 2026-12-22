@@ -56,7 +56,7 @@ class TinyColor {
     return this;
   }
 
-  Color toColor() => Color(_color.value);
+  Color toColor() => _color;
 
   @Deprecated('Use TinyColor.toHSVColor() instead.')
   HSVColor toHsv() => toHSVColor();
