@@ -97,6 +97,11 @@ class TinyColor {
     return this;
   }
 
+  TinyColor withAlpha(int a) {
+    _color = _color.withAlpha(a);
+    return this;
+  }
+
   Color toColor() => _color;
 
   @Deprecated('Use TinyColor.toHSVColor() instead.')
