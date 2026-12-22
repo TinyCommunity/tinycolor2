@@ -1,3 +1,5 @@
+import 'dart:ui' show ColorSpace;
+
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tinycolor2/tinycolor2.dart';
@@ -102,6 +104,10 @@ void main() {
           expect(
             color!.withValues(alpha: 0.5, red: 0.25).color,
             const Color.from(alpha: 0.5, red: 0.25, green: 1.0, blue: 1.0),
+          );
+          expect(
+            color!.withValues(colorSpace: ColorSpace.displayP3).color.colorSpace,
+            ColorSpace.displayP3,
           );
         },
       );
