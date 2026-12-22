@@ -9,9 +9,9 @@ class TinyColor {
   Color _color;
 
   @Deprecated('Use TinyColor.fromColor() instead.')
-  TinyColor(this.originalColor) : _color = Color(originalColor.value);
+  TinyColor(this.originalColor) : _color = originalColor;
 
-  TinyColor.fromColor(this.originalColor) : _color = Color(originalColor.value);
+  TinyColor.fromColor(this.originalColor) : _color = originalColor;
 
   @Deprecated('Use TinyColor.fromColor(Color.fromARGB(a, r, g, b)) instead.')
   factory TinyColor.fromRGB({
