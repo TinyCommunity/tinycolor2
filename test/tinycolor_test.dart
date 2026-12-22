@@ -106,7 +106,10 @@ void main() {
             const Color.from(alpha: 0.5, red: 0.25, green: 1.0, blue: 1.0),
           );
           expect(
-            color!.withValues(colorSpace: ColorSpace.displayP3).color.colorSpace,
+            color!
+                .withValues(colorSpace: ColorSpace.displayP3)
+                .color
+                .colorSpace,
             ColorSpace.displayP3,
           );
         },
