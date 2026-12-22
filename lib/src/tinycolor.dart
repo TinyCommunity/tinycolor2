@@ -106,27 +106,28 @@ class TinyColor {
 
   TinyColor brighten([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
+    final srgb = _toSRGB(_color);
     _color = Color.fromARGB(
-      _color.alpha,
+      _floatToInt8(srgb.a),
       math.max(
         0,
         math.min(
           255,
-          _color.red - (255 * -p).round(),
+          _floatToInt8(srgb.r) - (255 * -p).round(),
         ),
       ),
       math.max(
         0,
         math.min(
           255,
-          _color.green - (255 * -p).round(),
+          _floatToInt8(srgb.g) - (255 * -p).round(),
         ),
       ),
       math.max(
         0,
         math.min(
           255,
-          _color.blue - (255 * -p).round(),
+          _floatToInt8(srgb.b) - (255 * -p).round(),
         ),
       ),
     );
