@@ -17,7 +17,7 @@ Now you can also use the package to extend the native `Color` class with all the
 
 ### Compatibility
 
-`tinycolor2` `v3.2.0` and above requires Flutter `>=3.27.0` (Dart `>=3.6.0 <4.0.0`). For older Flutter versions (`<=3.26`), use `v3.1.0`.
+`tinycolor2` `v3.2.0` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
 
 ## Constructors
 
@@ -181,7 +181,7 @@ TinyColor.fromColor(Colors.red).setValues(alpha: 0.5);
 
 #### `.withValues()`
 
-Updates individual floating-point color component values (`alpha`, `red`, `green`, `blue`) via `Color.withValues()`.
+Updates individual floating-point color component values (`alpha`, `red`, `green`, `blue`) and optional `colorSpace` via `Color.withValues()`.
 
 ```dart
 TinyColor.fromColor(Colors.red).withValues(alpha: 0.5);
