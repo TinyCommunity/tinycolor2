@@ -27,6 +27,18 @@ Now you can also use the package to extend the native `Color` class with all the
 TinyColor.fromColor(Colors.blue);
 ```
 
+### From ARGB
+
+```dart
+TinyColor.fromARGB(255, 66, 165, 245);
+```
+
+### From RGBO
+
+```dart
+TinyColor.fromRGBO(66, 165, 245, 1.0);
+```
+
 ### From a Hex String
 
 The package uses [Pigment](https://pub.dartlang.org/packages/pigment) by [Bregy Malpartida Ramos](https://github.com/bregydoc/) to convert strings to `Color`
@@ -185,6 +197,46 @@ Updates individual floating-point color component values (`alpha`, `red`, `green
 
 ```dart
 TinyColor.fromColor(Colors.red).withValues(alpha: 0.5);
+```
+
+#### `.withAlpha()`
+
+Sets the 8-bit alpha value (`0` to `255`) via `Color.withAlpha()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withAlpha(128);
+```
+
+#### `.withRed()`
+
+Sets the 8-bit red value (`0` to `255`) via `Color.withRed()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withRed(128);
+```
+
+#### `.withGreen()`
+
+Sets the 8-bit green value (`0` to `255`) via `Color.withGreen()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withGreen(128);
+```
+
+#### `.withBlue()`
+
+Sets the 8-bit blue value (`0` to `255`) via `Color.withBlue()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withBlue(128);
+```
+
+#### `TinyColor.getAlphaFromOpacity()`
+
+Converts a floating-point opacity (`0.0` to `1.0`) to an 8-bit alpha integer (`0` to `255`) via `Color.getAlphaFromOpacity()`.
+
+```dart
+final int alpha = TinyColor.getAlphaFromOpacity(0.5); // 128
 ```
 
 #### `.lighten()`
