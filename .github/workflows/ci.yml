@@ -25,12 +25,14 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        flutter-version: ['3.27.4', 'stable']
+        flutter-version: ['3.27.4', 'any']
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
+          channel: stable
           flutter-version: ${{ matrix.flutter-version }}
           cache: true
           pub-cache: true
