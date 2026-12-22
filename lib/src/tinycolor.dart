@@ -79,12 +79,14 @@ class TinyColor {
     double? red,
     double? green,
     double? blue,
+    ColorSpace? colorSpace,
   }) {
     _color = _color.withValues(
       alpha: alpha,
       red: red,
       green: green,
       blue: blue,
+      colorSpace: colorSpace,
     );
     return this;
   }
