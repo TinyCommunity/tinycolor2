@@ -32,7 +32,7 @@ extension TinyColorExtension on Color {
   Color shade([int amount = 10]) =>
       TinyColor.fromColor(this).shade(amount).toColor();
 
-  /// Desaturate the color a given amount, from 0 to 100. Providing 100 will is the same as calling greyscale.
+  /// Desaturate the color a given amount, from 0 to 100. Providing 100 is the same as calling greyscale.
   Color desaturate([int amount = 10]) =>
       TinyColor.fromColor(this).desaturate(amount).toColor();
 
@@ -54,7 +54,7 @@ extension TinyColorExtension on Color {
   /// Returns the complementary color for dynamic matching
   Color complement() => TinyColor.fromColor(this).complement().toColor();
 
-  /// Returns the perceived brightness of a color, from 0-255, as defined by Web Content Accessibility Guidelines (Version 1.0).Returns the perceived brightness of a color, from 0-255, as defined by Web Content Accessibility Guidelines (Version 1.0).
+  /// Returns the perceived brightness of a color, from 0-255, as defined by Web Content Accessibility Guidelines (Version 1.0).
   double get brightness => TinyColor.fromColor(this).getBrightness();
 
   /// Return the perceived luminance of a color, a shorthand for flutter Color.computeLuminance
