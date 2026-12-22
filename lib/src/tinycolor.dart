@@ -56,6 +56,21 @@ class TinyColor {
     return this;
   }
 
+  TinyColor setValues({
+    double? alpha,
+    double? red,
+    double? green,
+    double? blue,
+  }) {
+    _color = _color.withValues(
+      alpha: alpha,
+      red: red,
+      green: green,
+      blue: blue,
+    );
+    return this;
+  }
+
   Color toColor() => _color;
 
   @Deprecated('Use TinyColor.toHSVColor() instead.')
