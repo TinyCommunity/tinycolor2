@@ -14,6 +14,9 @@ class TinyColor {
 
   TinyColor.fromColor(this.originalColor) : _color = originalColor;
 
+  factory TinyColor.fromARGB(int a, int r, int g, int b) =>
+      TinyColor.fromColor(Color.fromARGB(a, r, g, b));
+
   @Deprecated('Use TinyColor.fromColor(Color.fromARGB(a, r, g, b)) instead.')
   factory TinyColor.fromRGB({
     required int r,
