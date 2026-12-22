@@ -7,7 +7,10 @@
 * Migrate internal `Color` usages off deprecated `value`, `red`, `green`, `blue`, `alpha`, and `withOpacity` APIs
 
 ### Added
+* `TinyColor.fromARGB()` and `TinyColor.fromRGBO()` factory constructors
 * `TinyColor.withValues()` (including optional `colorSpace`) wrapping `Color.withValues()`
+* `TinyColor.withAlpha()`, `TinyColor.withRed()`, `TinyColor.withGreen()`, and `TinyColor.withBlue()`
+* `TinyColor.getAlphaFromOpacity()` wrapping `Color.getAlphaFromOpacity()`
 
 ### Deprecated
 * `TinyColor.setOpacity()` in favor of `TinyColor.withValues(alpha: opacity)`
