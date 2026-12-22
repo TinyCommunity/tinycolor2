@@ -7,10 +7,11 @@
 * Migrate internal `Color` usages off deprecated `value`, `red`, `green`, `blue`, `alpha`, and `withOpacity` APIs
 
 ### Added
-* `TinyColor.setValues()` wrapping `Color.withValues()`
+* `TinyColor.withValues()` wrapping `Color.withValues()`
 
 ### Deprecated
-* `TinyColor.setOpacity()` in favor of `TinyColor.setValues(alpha: opacity)`
+* `TinyColor.setOpacity()` in favor of `TinyColor.withValues(alpha: opacity)`
+* `TinyColor.setValues()` in favor of `TinyColor.withValues()`
 
 ## [3.1.0] - 2026-12-08
 
