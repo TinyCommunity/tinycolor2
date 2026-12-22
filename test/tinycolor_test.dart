@@ -90,7 +90,17 @@ void main() {
         ".setValues()",
         () {
           expect(
+            // ignore: deprecated_member_use_from_same_package
             color!.setValues(alpha: 0.5, red: 0.25).color,
+            const Color.from(alpha: 0.5, red: 0.25, green: 1.0, blue: 1.0),
+          );
+        },
+      );
+      test(
+        ".withValues()",
+        () {
+          expect(
+            color!.withValues(alpha: 0.5, red: 0.25).color,
             const Color.from(alpha: 0.5, red: 0.25, green: 1.0, blue: 1.0),
           );
         },
