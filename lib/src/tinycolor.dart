@@ -87,7 +87,12 @@ class TinyColor {
 
   HSLColor toHSLColor() => HSLColor.fromColor(_color);
 
-  String toHex8() => _color.value.toRadixString(16).padLeft(8, '0');
+  String toHex8() {
+    final srgb = _toSRGB(_color);
+    return [srgb.a, srgb.r, srgb.g, srgb.b]
+        .map((c) => _floatToInt8(c).toRadixString(16).padLeft(2, '0'))
+        .join();
+  }
 
   TinyColor clone() => TinyColor.fromColor(_color);
 
