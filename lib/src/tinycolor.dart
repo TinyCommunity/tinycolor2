@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show ColorSpace;
 
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:pigment/pigment.dart';
@@ -41,8 +42,13 @@ class TinyColor {
 
   bool isLight() => !isDark();
 
-  double getBrightness() =>
-      (_color.red * 299 + _color.green * 587 + _color.blue * 114) / 1000;
+  double getBrightness() {
+    final srgb = _toSRGB(_color);
+    return (_floatToInt8(srgb.r) * 299 +
+            _floatToInt8(srgb.g) * 587 +
+            _floatToInt8(srgb.b) * 114) /
+        1000;
+  }
 
   double getLuminance() => _color.computeLuminance();
 
@@ -198,3 +204,9 @@ class TinyColor {
   @Deprecated('Use == instead.')
   bool equals(Object other) => this == other;
 }
+
+int _floatToInt8(double component) => (component * 255.0).round().clamp(0, 255);
+
+Color _toSRGB(Color color) => color.colorSpace == ColorSpace.sRGB
+    ? color
+    : color.withValues(colorSpace: ColorSpace.sRGB);
