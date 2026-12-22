@@ -165,18 +165,26 @@ TinyColor.fromColor(Colors.red).setAlpha(10);
 
 #### `.setOpacity()` (Deprecated)
 
-Deprecated in favor of `.setValues(alpha: opacity)`. Sets the alpha value on the current color, from `0.0` to `1.0`.
+Deprecated in favor of `.withValues(alpha: opacity)`. Sets the alpha value on the current color, from `0.0` to `1.0`.
 
 ```dart
 TinyColor.fromColor(Colors.red).setOpacity(0.5);
 ```
 
-#### `.setValues()`
+#### `.setValues()` (Deprecated)
+
+Deprecated in favor of `.withValues()`. Updates individual floating-point color component values (`alpha`, `red`, `green`, `blue`) via `Color.withValues()`.
+
+```dart
+TinyColor.fromColor(Colors.red).setValues(alpha: 0.5);
+```
+
+#### `.withValues()`
 
 Updates individual floating-point color component values (`alpha`, `red`, `green`, `blue`) via `Color.withValues()`.
 
 ```dart
-TinyColor.fromColor(Colors.red).setValues(alpha: 0.5);
+TinyColor.fromColor(Colors.red).withValues(alpha: 0.5);
 ```
 
 #### `.lighten()`
