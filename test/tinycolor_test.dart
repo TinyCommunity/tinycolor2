@@ -114,6 +114,50 @@ void main() {
           );
         },
       );
+      test(
+        ".withAlpha()",
+        () {
+          expect(
+            color!.withAlpha(0x00).color.a,
+            0.0,
+          );
+        },
+      );
+      test(
+        ".withRed()",
+        () {
+          expect(
+            color!.withRed(0x00).color,
+            const Color(0xFF00FFFF),
+          );
+        },
+      );
+      test(
+        ".withGreen()",
+        () {
+          expect(
+            color!.withGreen(0x00).color,
+            const Color(0xFFFF00FF),
+          );
+        },
+      );
+      test(
+        ".withBlue()",
+        () {
+          expect(
+            color!.withBlue(0x00).color,
+            const Color(0xFFFFFF00),
+          );
+        },
+      );
+      test(
+        "getAlphaFromOpacity()",
+        () {
+          expect(TinyColor.getAlphaFromOpacity(0.0), 0);
+          expect(TinyColor.getAlphaFromOpacity(0.5), 128);
+          expect(TinyColor.getAlphaFromOpacity(1.0), 255);
+        },
+      );
       group(
         ".lighten()",
         () {
@@ -505,6 +549,36 @@ void main() {
           expect(
             color.toHSVColor(),
             HSVColor.fromColor(const Color(0xFFFFFFFF)),
+          );
+        },
+      );
+    },
+  );
+
+  group(
+    "TinyColor.fromARGB()",
+    () {
+      test(
+        ".toColor()",
+        () {
+          expect(
+            TinyColor.fromARGB(0x80, 0x11, 0x22, 0x33).toColor(),
+            const Color.fromARGB(0x80, 0x11, 0x22, 0x33),
+          );
+        },
+      );
+    },
+  );
+
+  group(
+    "TinyColor.fromRGBO()",
+    () {
+      test(
+        ".toColor()",
+        () {
+          expect(
+            TinyColor.fromRGBO(0x11, 0x22, 0x33, 0.5).toColor(),
+            const Color.fromRGBO(0x11, 0x22, 0x33, 0.5),
           );
         },
       );
