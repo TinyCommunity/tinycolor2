@@ -3,13 +3,17 @@ import 'dart:math' as math;
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:tinycolor2/src/util.dart';
 
+@Deprecated('Use HSLColor.fromColor() instead.')
 HSLColor rgbToHsl({
   required double r,
   required double g,
   required double b,
 }) {
+  // ignore: deprecated_member_use_from_same_package
   final double rBound = bound01(r, 255.0);
+  // ignore: deprecated_member_use_from_same_package
   final double gBound = bound01(g, 255.0);
+  // ignore: deprecated_member_use_from_same_package
   final double bBound = bound01(b, 255.0);
 
   final max = [rBound, gBound, bBound].reduce(math.max);
@@ -36,12 +40,16 @@ HSLColor rgbToHsl({
   return HSLColor.fromAHSL(1.0, h, s, l);
 }
 
+@Deprecated('Use hsl.toColor() instead.')
 Color hslToRgb(HSLColor hsl) {
   double r;
   double g;
   double b;
+  // ignore: deprecated_member_use_from_same_package
   final double h = bound01(hsl.hue, 360.0);
+  // ignore: deprecated_member_use_from_same_package
   final double s = bound01(hsl.saturation * 100, 100.0);
+  // ignore: deprecated_member_use_from_same_package
   final double l = bound01(hsl.lightness * 100, 100.0);
 
   if (s == 0.0) {
@@ -61,6 +69,7 @@ Color hslToRgb(HSLColor hsl) {
   );
 }
 
+@Deprecated('Use HSVColor.fromColor() instead.')
 HSVColor rgbToHsv({
   required int r,
   required int g,

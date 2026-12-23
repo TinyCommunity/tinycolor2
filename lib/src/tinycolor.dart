@@ -3,7 +3,6 @@ import 'dart:ui' show ColorSpace;
 
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:pigment/pigment.dart';
-import 'package:tinycolor2/src/util.dart';
 
 class TinyColor {
   final Color originalColor;
@@ -120,7 +119,7 @@ class TinyColor {
   TinyColor lighten([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
-    final lightness = clamp01(hsl.lightness + p);
+    final lightness = (hsl.lightness + p).clamp(0.0, 1.0);
     _color = hsl.withLightness(lightness).toColor();
     return this;
   }
@@ -158,7 +157,7 @@ class TinyColor {
   TinyColor darken([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
-    final lightness = clamp01(hsl.lightness - p);
+    final lightness = (hsl.lightness - p).clamp(0.0, 1.0);
     _color = hsl.withLightness(lightness).toColor();
     return this;
   }
@@ -176,7 +175,7 @@ class TinyColor {
   TinyColor desaturate([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
-    final saturation = clamp01(hsl.saturation - p);
+    final saturation = (hsl.saturation - p).clamp(0.0, 1.0);
     _color = hsl.withSaturation(saturation).toColor();
     return this;
   }
@@ -184,7 +183,7 @@ class TinyColor {
   TinyColor saturate([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
-    final saturation = clamp01(hsl.saturation + p);
+    final saturation = (hsl.saturation + p).clamp(0.0, 1.0);
     _color = hsl.withSaturation(saturation).toColor();
     return this;
   }
