@@ -17,7 +17,7 @@ Now you can also use the package to extend the native `Color` class with all the
 
 ### Compatibility
 
-Current `tinycolor2` is only supported up to Flutter 3.26 due to breaking changes introduced to `Color` (`v3.1.0`). We’re working on a new `v4.0.0` release for Flutter 3.27 and above.
+`tinycolor2` `v3.2.0` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
 
 ## Constructors
 
@@ -25,6 +25,18 @@ Current `tinycolor2` is only supported up to Flutter 3.26 due to breaking change
 
 ```dart
 TinyColor.fromColor(Colors.blue);
+```
+
+### From ARGB
+
+```dart
+TinyColor.fromARGB(255, 66, 165, 245);
+```
+
+### From RGBO
+
+```dart
+TinyColor.fromRGBO(66, 165, 245, 1.0);
 ```
 
 ### From a Hex String
@@ -163,12 +175,68 @@ Sets the alpha value on the current color, from `0` to `255`.
 TinyColor.fromColor(Colors.red).setAlpha(10);
 ```
 
-#### `.setOpacity()`
+#### `.setOpacity()` (Deprecated)
 
-Sets the opacity value on the current color, from `0.0` to `1.0`.
+Deprecated in favor of `.withValues(alpha: opacity)`. Sets the alpha value on the current color, from `0.0` to `1.0`.
 
 ```dart
 TinyColor.fromColor(Colors.red).setOpacity(0.5);
+```
+
+#### `.setValues()` (Deprecated)
+
+Deprecated in favor of `.withValues()`. Updates individual floating-point color component values (`alpha`, `red`, `green`, `blue`) via `Color.withValues()`.
+
+```dart
+TinyColor.fromColor(Colors.red).setValues(alpha: 0.5);
+```
+
+#### `.withValues()`
+
+Updates individual floating-point color component values (`alpha`, `red`, `green`, `blue`) and optional `colorSpace` via `Color.withValues()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withValues(alpha: 0.5);
+```
+
+#### `.withAlpha()`
+
+Sets the 8-bit alpha value (`0` to `255`) via `Color.withAlpha()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withAlpha(128);
+```
+
+#### `.withRed()`
+
+Sets the 8-bit red value (`0` to `255`) via `Color.withRed()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withRed(128);
+```
+
+#### `.withGreen()`
+
+Sets the 8-bit green value (`0` to `255`) via `Color.withGreen()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withGreen(128);
+```
+
+#### `.withBlue()`
+
+Sets the 8-bit blue value (`0` to `255`) via `Color.withBlue()`.
+
+```dart
+TinyColor.fromColor(Colors.red).withBlue(128);
+```
+
+#### `TinyColor.getAlphaFromOpacity()`
+
+Converts a floating-point opacity (`0.0` to `1.0`) to an 8-bit alpha integer (`0` to `255`) via `Color.getAlphaFromOpacity()`.
+
+```dart
+final int alpha = TinyColor.getAlphaFromOpacity(0.5); // 128
 ```
 
 #### `.lighten()`

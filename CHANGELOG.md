@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.2.0] - 2026-12-22
+
+### Changed
+* Require Flutter `>=3.27.0` and Dart `>=3.6.0 <3.7.0` (Flutter `3.27.x`; use `v3.1.0` for Flutter `<=3.26`, `v4.0.0` targets Flutter `>=3.29.0`)
+* Migrate internal `Color` usages off deprecated `value`, `red`, `green`, `blue`, `alpha`, and `withOpacity` APIs
+
+### Added
+* `TinyColor.fromARGB()` and `TinyColor.fromRGBO()` factory constructors
+* `TinyColor.withValues()` (including optional `colorSpace`) wrapping `Color.withValues()`
+* `TinyColor.withAlpha()`, `TinyColor.withRed()`, `TinyColor.withGreen()`, and `TinyColor.withBlue()`
+* `TinyColor.getAlphaFromOpacity()` wrapping `Color.getAlphaFromOpacity()`
+
+### Deprecated
+* `TinyColor.setOpacity()` in favor of `TinyColor.withValues(alpha: opacity)`
+* `TinyColor.setValues()` in favor of `TinyColor.withValues()`
+
+### Fixed
+* Doc comment typos in `TinyColorExtension`
+
 ## [3.1.0] - 2026-12-08
 
 ### Changed
