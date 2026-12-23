@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.2.1] - 2026-12-23
+
+### Deprecated
+* `TinyColor.setAlpha()` in favor of `TinyColor.withAlpha()`
+
 ## [3.2.0] - 2026-12-22
 
 ### Changed

@@ -17,7 +17,7 @@ Now you can also use the package to extend the native `Color` class with all the
 
 ### Compatibility
 
-`tinycolor2` `v3.2.0` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
+`tinycolor2` `v3.2.1` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
 
 ## Constructors
 
@@ -143,7 +143,7 @@ Colors.white.luminance;
 ```dart
 final TinyColor color1 = TinyColor.fromColor(Colors.red);
 final TinyColor color2 = color1.clone();
-color2.setAlpha(20);
+color2.withAlpha(20);
 ```
 
 #### `==`
@@ -167,9 +167,9 @@ TinyColor.fromColor(Colors.red).lighten().desaturate().color;
 Colors.red.lighten().desaturate();
 ```
 
-#### `.setAlpha()`
+#### `.setAlpha()` (Deprecated)
 
-Sets the alpha value on the current color, from `0` to `255`.
+Deprecated in favor of `.withAlpha()`. Sets the alpha value on the current color, from `0` to `255`.
 
 ```dart
 TinyColor.fromColor(Colors.red).setAlpha(10);

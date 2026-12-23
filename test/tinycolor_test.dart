@@ -73,6 +73,7 @@ void main() {
         ".setAlpha()",
         () {
           expect(
+            // ignore: deprecated_member_use_from_same_package
             color!.setAlpha(0x00).color.a,
             0.0,
           );
