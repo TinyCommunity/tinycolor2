@@ -232,9 +232,6 @@ class TinyColor {
 
   @override
   int get hashCode => color.hashCode;
-
-  @Deprecated('Use == instead.')
-  bool equals(Object other) => this == other;
 }
 
 int _floatToInt8(double component) => (component * 255.0).round().clamp(0, 255);
