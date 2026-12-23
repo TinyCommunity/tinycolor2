@@ -5,6 +5,12 @@
 ### Deprecated
 * `TinyColor.setAlpha()` in favor of `TinyColor.withAlpha()`
 
+### Added
+* Documentation and tests for `toHex8()` (including `Color.toHex8()`)
+
+### Fixed
+* Broken code snippets in `README.md` (`Color.red`, `.mix()`, `.clone()`) and `example/lib/main.dart` (`TinyColor.fromColor()`)
+
 ## [3.2.0] - 2026-12-22
 
 ### Changed

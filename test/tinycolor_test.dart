@@ -24,12 +24,35 @@ void main() {
           );
         },
       );
-      test(
+      group(
         ".toHex8()",
         () {
-          expect(
-            color!.toHex8(),
-            "ffffffff",
+          test(
+            "white",
+            () {
+              expect(
+                color!.toHex8(),
+                "ffffffff",
+              );
+            },
+          );
+          test(
+            "leading zeros",
+            () {
+              expect(
+                TinyColor.fromColor(const Color(0x05102030)).toHex8(),
+                "05102030",
+              );
+            },
+          );
+          test(
+            "displayP3",
+            () {
+              expect(
+                color!.withValues(colorSpace: ColorSpace.displayP3).toHex8(),
+                "ffffffff",
+              );
+            },
           );
         },
       );
@@ -580,6 +603,25 @@ void main() {
           expect(
             TinyColor.fromRGBO(0x11, 0x22, 0x33, 0.5).toColor(),
             const Color.fromRGBO(0x11, 0x22, 0x33, 0.5),
+          );
+        },
+      );
+    },
+  );
+
+  group(
+    "TinyColorExtension",
+    () {
+      test(
+        ".toHex8()",
+        () {
+          expect(
+            const Color(0xFFFFFFFF).toHex8(),
+            "ffffffff",
+          );
+          expect(
+            const Color(0x05102030).toHex8(),
+            "05102030",
           );
         },
       );
