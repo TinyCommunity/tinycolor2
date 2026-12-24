@@ -258,6 +258,9 @@ class TinyColor {
 
   @Deprecated('Use == instead.')
   bool equals(Object other) => this == other;
+
+  @override
+  String toString() => 'TinyColor($_color)';
 }
 
 int _floatToInt8(double component) => (component * 255.0).round().clamp(0, 255);

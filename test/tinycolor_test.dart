@@ -531,6 +531,15 @@ void main() {
           );
         },
       );
+      test(
+        ".toString()",
+        () {
+          expect(
+            color.toString(),
+            'TinyColor(${const Color(0xFFFFFFFF)})',
+          );
+        },
+      );
     },
   );
 
