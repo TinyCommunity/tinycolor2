@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+@deprecated
 double bound01(double value, double max) {
   final double n = max == 360.0 ? value : math.min(max, math.max(0.0, value));
   final double absDifference = n - max;
@@ -14,4 +15,5 @@ double bound01(double value, double max) {
   }
 }
 
+@Deprecated('Use value.clamp(0.0, 1.0).toDouble() instead.')
 double clamp01(double val) => math.min(1.0, math.max(0.0, val));
