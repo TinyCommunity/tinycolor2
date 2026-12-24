@@ -48,8 +48,15 @@ void main() {
           test(
             "displayP3",
             () {
+              const p3 = Color.from(
+                alpha: 1.0,
+                red: 1.0,
+                green: 1.0,
+                blue: 1.0,
+                colorSpace: ColorSpace.displayP3,
+              );
               expect(
-                color!.withValues(colorSpace: ColorSpace.displayP3).toHex8(),
+                TinyColor.fromColor(p3).toHex8(),
                 "ffffffff",
               );
             },
