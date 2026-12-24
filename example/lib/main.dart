@@ -35,7 +35,7 @@ class ExamplePage extends StatelessWidget {
           _createListItem(
             title: "Original color",
             subtitle: """
-TinyColor tc = TinyColor(Colors.blue)
+TinyColor tc = TinyColor.fromColor(Colors.blue)
 Color c = Colors.blue
 """,
             color: tc.color,

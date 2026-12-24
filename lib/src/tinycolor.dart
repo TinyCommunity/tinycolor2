@@ -39,10 +39,8 @@ class TinyColor {
 
   double getLuminance() => _color.computeLuminance();
 
-  TinyColor setAlpha(int alpha) {
-    _color = _color.withAlpha(alpha);
-    return this;
-  }
+  @Deprecated('Use TinyColor.withAlpha() instead.')
+  TinyColor setAlpha(int alpha) => withAlpha(alpha);
 
   @Deprecated('Use TinyColor.withValues(alpha: opacity) instead.')
   TinyColor setOpacity(double opacity) => withValues(alpha: opacity);
@@ -232,6 +230,9 @@ class TinyColor {
 
   @override
   int get hashCode => color.hashCode;
+
+  @override
+  String toString() => 'TinyColor($_color)';
 }
 
 int _floatToInt8(double component) => (component * 255.0).round().clamp(0, 255);

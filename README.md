@@ -17,7 +17,7 @@ Now you can also use the package to extend the native `Color` class with all the
 
 ### Compatibility
 
-`tinycolor2` `v3.2.0` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
+`tinycolor2` `v3.2.1` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
 
 ## Constructors
 
@@ -89,6 +89,16 @@ Returns the Flutter's `HSVColor`
 final HSVColor color = TinyColor.fromColor(Colors.white).toHSVColor();
 ```
 
+#### `.toHex8()`
+
+Returns the color as an 8-character lowercase ARGB hex string.
+
+```dart
+final String hex = TinyColor.fromColor(Colors.white).toHex8(); // "ffffffff"
+// or with Color extension
+final String hex = Colors.white.toHex8(); // "ffffffff"
+```
+
 ### Properties
 
 #### `.isLight()`
@@ -143,7 +153,7 @@ Colors.white.luminance;
 ```dart
 final TinyColor color1 = TinyColor.fromColor(Colors.red);
 final TinyColor color2 = color1.clone();
-color2.setAlpha(20);
+color2.withAlpha(20);
 ```
 
 #### `==`
@@ -167,9 +177,9 @@ TinyColor.fromColor(Colors.red).lighten().desaturate().color;
 Colors.red.lighten().desaturate();
 ```
 
-#### `.setAlpha()`
+#### `.setAlpha()` (Deprecated)
 
-Sets the alpha value on the current color, from `0` to `255`.
+Deprecated in favor of `.withAlpha()`. Sets the alpha value on the current color, from `0` to `255`.
 
 ```dart
 TinyColor.fromColor(Colors.red).setAlpha(10);
@@ -276,8 +286,8 @@ Colors.red.darken(50);
 Mix the color with pure white, from `0` to `100`. Providing `0` will do nothing, providing `100` will always return white.
 
 ```dart
-TinyColor.fromColor(Color.red).tint().color;
-TinyColor.fromColor(Color.red).tint(100).color;
+TinyColor.fromColor(Colors.red).tint().color;
+TinyColor.fromColor(Colors.red).tint(100).color;
 // or with Color extension
 Colors.red.tint(50);
 ```
@@ -353,7 +363,7 @@ Colors.red.complement();
 `mix: function(toColor, amount = 50) -> TinyColor`. Blends the color with another color a given amount, from `0` to `100`.
 
 ```dart
-TinyColor.fromColor(Colors.red).mix(TinyColor.fromColor(Colors.yellow, 20)).color;
+TinyColor.fromColor(Colors.red).mix(Colors.yellow, 20).color;
 // or with Color extension
 Colors.red.mix(Colors.yellow, 20);
 ```
@@ -368,6 +378,7 @@ All methods listed above are included in extensions. Note that some methods has 
 final TinyColor color = Colors.black.toTinyColor();
 final HSVColor hsv = Colors.white.toHSVColor();
 final HSLColor hsl = Colors.white.toHSLColor();
+final String hex = Colors.white.toHex8();
 final bool isDark = Colors.yellow.isDark;
 final bool isLight = Colors.red.isLight;
 final double luminance = Colors.blue.luminance;
