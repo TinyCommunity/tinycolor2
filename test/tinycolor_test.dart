@@ -64,6 +64,19 @@ void main() {
         },
       );
       test(
+        ".toARGB32()",
+        () {
+          expect(
+            color!.toARGB32(),
+            0xFFFFFFFF,
+          );
+          expect(
+            TinyColor.fromColor(const Color(0x05102030)).toARGB32(),
+            0x05102030,
+          );
+        },
+      );
+      test(
         ".getBrightness()",
         () {
           expect(

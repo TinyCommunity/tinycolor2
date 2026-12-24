@@ -107,6 +107,8 @@ class TinyColor {
   String toHex8() =>
       _toSRGB(_color).toARGB32().toRadixString(16).padLeft(8, '0');
 
+  int toARGB32() => _color.toARGB32();
+
   TinyColor clone() => TinyColor.fromColor(_color);
 
   TinyColor lighten([int amount = 10]) {
