@@ -1,18 +1,20 @@
 import 'dart:math' as math;
 import 'dart:ui' show ColorSpace;
 
+import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:pigment/pigment.dart';
 import 'package:tinycolor2/src/util.dart';
 
+@immutable
 class TinyColor {
   final Color originalColor;
-  Color _color;
+  final Color _color;
 
   @Deprecated('Use TinyColor.fromColor() instead.')
-  TinyColor(this.originalColor) : _color = originalColor;
+  const TinyColor(this.originalColor) : _color = originalColor;
 
-  TinyColor.fromColor(this.originalColor) : _color = originalColor;
+  const TinyColor.fromColor(this.originalColor) : _color = originalColor;
 
   factory TinyColor.fromARGB(int a, int r, int g, int b) =>
       TinyColor.fromColor(Color.fromARGB(a, r, g, b));
@@ -58,10 +60,7 @@ class TinyColor {
 
   double getLuminance() => _color.computeLuminance();
 
-  TinyColor setAlpha(int alpha) {
-    _color = _color.withAlpha(alpha);
-    return this;
-  }
+  TinyColor setAlpha(int alpha) => TinyColor.fromColor(_color.withAlpha(alpha));
 
   @Deprecated('Use TinyColor.withValues(alpha: opacity) instead.')
   TinyColor setOpacity(double opacity) => withValues(alpha: opacity);
@@ -86,36 +85,24 @@ class TinyColor {
     double? green,
     double? blue,
     ColorSpace? colorSpace,
-  }) {
-    _color = _color.withValues(
-      alpha: alpha,
-      red: red,
-      green: green,
-      blue: blue,
-      colorSpace: colorSpace,
-    );
-    return this;
-  }
+  }) =>
+      TinyColor.fromColor(
+        _color.withValues(
+          alpha: alpha,
+          red: red,
+          green: green,
+          blue: blue,
+          colorSpace: colorSpace,
+        ),
+      );
 
-  TinyColor withAlpha(int a) {
-    _color = _color.withAlpha(a);
-    return this;
-  }
+  TinyColor withAlpha(int a) => TinyColor.fromColor(_color.withAlpha(a));
 
-  TinyColor withRed(int r) {
-    _color = _color.withRed(r);
-    return this;
-  }
+  TinyColor withRed(int r) => TinyColor.fromColor(_color.withRed(r));
 
-  TinyColor withGreen(int g) {
-    _color = _color.withGreen(g);
-    return this;
-  }
+  TinyColor withGreen(int g) => TinyColor.fromColor(_color.withGreen(g));
 
-  TinyColor withBlue(int b) {
-    _color = _color.withBlue(b);
-    return this;
-  }
+  TinyColor withBlue(int b) => TinyColor.fromColor(_color.withBlue(b));
 
   static int getAlphaFromOpacity(double opacity) =>
       Color.getAlphaFromOpacity(opacity);
@@ -145,46 +132,45 @@ class TinyColor {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
     final lightness = clamp01(hsl.lightness + p);
-    _color = hsl.withLightness(lightness).toColor();
-    return this;
+    return TinyColor.fromColor(hsl.withLightness(lightness).toColor());
   }
 
   TinyColor brighten([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final srgb = _toSRGB(_color);
-    _color = Color.fromARGB(
-      _floatToInt8(srgb.a),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.r) - (255 * -p).round(),
+    return TinyColor.fromColor(
+      Color.fromARGB(
+        _floatToInt8(srgb.a),
+        math.max(
+          0,
+          math.min(
+            255,
+            _floatToInt8(srgb.r) - (255 * -p).round(),
+          ),
         ),
-      ),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.g) - (255 * -p).round(),
+        math.max(
+          0,
+          math.min(
+            255,
+            _floatToInt8(srgb.g) - (255 * -p).round(),
+          ),
         ),
-      ),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.b) - (255 * -p).round(),
+        math.max(
+          0,
+          math.min(
+            255,
+            _floatToInt8(srgb.b) - (255 * -p).round(),
+          ),
         ),
       ),
     );
-    return this;
   }
 
   TinyColor darken([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
     final lightness = clamp01(hsl.lightness - p);
-    _color = hsl.withLightness(lightness).toColor();
-    return this;
+    return TinyColor.fromColor(hsl.withLightness(lightness).toColor());
   }
 
   TinyColor tint([int amount = 10]) => mix(
@@ -201,16 +187,14 @@ class TinyColor {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
     final saturation = clamp01(hsl.saturation - p);
-    _color = hsl.withSaturation(saturation).toColor();
-    return this;
+    return TinyColor.fromColor(hsl.withSaturation(saturation).toColor());
   }
 
   TinyColor saturate([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     final hsl = toHSLColor();
     final saturation = clamp01(hsl.saturation + p);
-    _color = hsl.withSaturation(saturation).toColor();
-    return this;
+    return TinyColor.fromColor(hsl.withSaturation(saturation).toColor());
   }
 
   TinyColor greyscale() => desaturate(100);
@@ -218,8 +202,9 @@ class TinyColor {
   TinyColor spin(double amount) {
     final hsl = toHSLColor();
     final hue = (hsl.hue + amount) % 360;
-    _color = hsl.withHue(hue < 0 ? 360 + hue : hue).toColor();
-    return this;
+    return TinyColor.fromColor(
+      hsl.withHue(hue < 0 ? 360 + hue : hue).toColor(),
+    );
   }
 
   TinyColor mix(Color toColor, [int amount = 50]) {
@@ -230,20 +215,20 @@ class TinyColor {
     final r = _floatToInt8(fromSrgb.r);
     final g = _floatToInt8(fromSrgb.g);
     final b = _floatToInt8(fromSrgb.b);
-    _color = Color.fromARGB(
-      ((_floatToInt8(toSrgb.a) - a) * p + a).round(),
-      ((_floatToInt8(toSrgb.r) - r) * p + r).round(),
-      ((_floatToInt8(toSrgb.g) - g) * p + g).round(),
-      ((_floatToInt8(toSrgb.b) - b) * p + b).round(),
+    return TinyColor.fromColor(
+      Color.fromARGB(
+        ((_floatToInt8(toSrgb.a) - a) * p + a).round(),
+        ((_floatToInt8(toSrgb.r) - r) * p + r).round(),
+        ((_floatToInt8(toSrgb.g) - g) * p + g).round(),
+        ((_floatToInt8(toSrgb.b) - b) * p + b).round(),
+      ),
     );
-    return this;
   }
 
   TinyColor complement() {
     final hsl = toHSLColor();
     final hue = (hsl.hue + 180) % 360;
-    _color = hsl.withHue(hue).toColor();
-    return this;
+    return TinyColor.fromColor(hsl.withHue(hue).toColor());
   }
 
   Color get color => toColor();

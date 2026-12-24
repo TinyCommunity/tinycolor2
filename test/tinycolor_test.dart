@@ -584,4 +584,24 @@ void main() {
       );
     },
   );
+
+  group(
+    "immutability",
+    () {
+      test(
+        "modifications return new instances without mutating original",
+        () {
+          const original = TinyColor.fromColor(Color(0xFF336699));
+          final lightened = original.lighten(20);
+          final alpha = original.withAlpha(0x80);
+          final mixed = original.mix(const Color(0xFFFFFFFF));
+
+          expect(original.color, const Color(0xFF336699));
+          expect(identical(original, lightened), isFalse);
+          expect(identical(original, alpha), isFalse);
+          expect(identical(original, mixed), isFalse);
+        },
+      );
+    },
+  );
 }
