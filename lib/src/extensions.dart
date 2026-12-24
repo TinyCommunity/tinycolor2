@@ -6,9 +6,9 @@ extension TinyColorExtension on Color {
   /// Converts standard Color to TinyColor object
   TinyColor toTinyColor() => TinyColor.fromColor(this);
 
-  HSVColor toHSVColor() => TinyColor.fromColor(this).toHSVColor();
+  HSVColor toHSVColor() => HSVColor.fromColor(this);
 
-  HSLColor toHSLColor() => TinyColor.fromColor(this).toHSLColor();
+  HSLColor toHSLColor() => HSLColor.fromColor(this);
 
   String toHex8() => TinyColor.fromColor(this).toHex8();
 
@@ -58,7 +58,7 @@ extension TinyColorExtension on Color {
   double get brightness => TinyColor.fromColor(this).getBrightness();
 
   /// Return the perceived luminance of a color, a shorthand for flutter Color.computeLuminance
-  double get luminance => TinyColor.fromColor(this).getLuminance();
+  double get luminance => computeLuminance();
 
   /// Return a boolean indicating whether the color's perceived brightness is light.
   bool get isLight => TinyColor.fromColor(this).isLight();

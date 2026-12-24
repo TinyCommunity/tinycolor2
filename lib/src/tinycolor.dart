@@ -224,18 +224,7 @@ class TinyColor {
 
   TinyColor mix(Color toColor, [int amount = 50]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
-    final fromSrgb = _toSRGB(_color);
-    final toSrgb = _toSRGB(toColor);
-    final a = _floatToInt8(fromSrgb.a);
-    final r = _floatToInt8(fromSrgb.r);
-    final g = _floatToInt8(fromSrgb.g);
-    final b = _floatToInt8(fromSrgb.b);
-    _color = Color.fromARGB(
-      ((_floatToInt8(toSrgb.a) - a) * p + a).round(),
-      ((_floatToInt8(toSrgb.r) - r) * p + r).round(),
-      ((_floatToInt8(toSrgb.g) - g) * p + g).round(),
-      ((_floatToInt8(toSrgb.b) - b) * p + b).round(),
-    );
+    _color = Color.lerp(_color, toColor, p) ?? _color;
     return this;
   }
 

@@ -310,10 +310,11 @@ void main() {
           test(
             "default",
             () {
-              expect(
-                color!.shade().color,
-                const Color(0xFFE6E6E6),
-              );
+              final shaded = color!.shade().color;
+              expect(shaded.a, 1.0);
+              expect(shaded.r, closeTo(0.9, 1e-6));
+              expect(shaded.g, closeTo(0.9, 1e-6));
+              expect(shaded.b, closeTo(0.9, 1e-6));
             },
           );
         },
@@ -476,7 +477,7 @@ void main() {
             () {
               expect(
                 color!.mix(const Color(0xFF000000)).color,
-                const Color(0xFF808080),
+                const Color.from(alpha: 1.0, red: 0.5, green: 0.5, blue: 0.5),
               );
             },
           );
