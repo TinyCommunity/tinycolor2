@@ -251,6 +251,23 @@ void main() {
               );
             },
           );
+          test(
+            "preserves ColorSpace",
+            () {
+              const p3 = Color.from(
+                alpha: 1.0,
+                red: 0.2,
+                green: 0.4,
+                blue: 0.6,
+                colorSpace: ColorSpace.displayP3,
+              );
+              final brightened = TinyColor.fromColor(p3).brighten(10).color;
+              expect(brightened.colorSpace, ColorSpace.displayP3);
+              expect(brightened.r, closeTo(0.3, 1e-6));
+              expect(brightened.g, closeTo(0.5, 1e-6));
+              expect(brightened.b, closeTo(0.7, 1e-6));
+            },
+          );
         },
       );
       group(

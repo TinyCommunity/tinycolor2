@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' show ColorSpace;
 
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
@@ -105,12 +104,8 @@ class TinyColor {
 
   HSLColor toHSLColor() => HSLColor.fromColor(_color);
 
-  String toHex8() {
-    final srgb = _toSRGB(_color);
-    return [srgb.a, srgb.r, srgb.g, srgb.b]
-        .map((c) => _floatToInt8(c).toRadixString(16).padLeft(2, '0'))
-        .join();
-  }
+  String toHex8() =>
+      _toSRGB(_color).toARGB32().toRadixString(16).padLeft(8, '0');
 
   TinyColor clone() => TinyColor.fromColor(_color);
 
@@ -124,30 +119,12 @@ class TinyColor {
 
   TinyColor brighten([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
-    final srgb = _toSRGB(_color);
-    _color = Color.fromARGB(
-      _floatToInt8(srgb.a),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.r) - (255 * -p).round(),
-        ),
-      ),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.g) - (255 * -p).round(),
-        ),
-      ),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.b) - (255 * -p).round(),
-        ),
-      ),
+    _color = Color.from(
+      alpha: _color.a,
+      red: clamp01(_color.r + p),
+      green: clamp01(_color.g + p),
+      blue: clamp01(_color.b + p),
+      colorSpace: _color.colorSpace,
     );
     return this;
   }

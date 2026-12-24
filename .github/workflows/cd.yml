@@ -16,7 +16,7 @@ jobs:
       - uses: k-paxian/dart-package-publisher@v.1.6.2
         with:
           flutter: true
-          flutterBranch: '3.27.4'
+          flutterBranch: '3.29.0'
           credentialJson: >
             {
               "accessToken": "${{ secrets.OAUTH_ACCESS_TOKEN }}",
