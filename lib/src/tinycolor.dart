@@ -50,13 +50,7 @@ class TinyColor {
     double? red,
     double? green,
     double? blue,
-  }) =>
-      withValues(
-        alpha: alpha,
-        red: red,
-        green: green,
-        blue: blue,
-      );
+  }) => withValues(alpha: alpha, red: red, green: green, blue: blue);
 
   TinyColor withValues({
     double? alpha,
@@ -139,15 +133,11 @@ class TinyColor {
     return this;
   }
 
-  TinyColor tint([int amount = 10]) => mix(
-        const Color.fromRGBO(255, 255, 255, 1.0),
-        amount,
-      );
+  TinyColor tint([int amount = 10]) =>
+      mix(const Color.fromRGBO(255, 255, 255, 1.0), amount);
 
-  TinyColor shade([int amount = 10]) => mix(
-        const Color.fromRGBO(0, 0, 0, 1.0),
-        amount,
-      );
+  TinyColor shade([int amount = 10]) =>
+      mix(const Color.fromRGBO(0, 0, 0, 1.0), amount);
 
   TinyColor desaturate([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
@@ -216,6 +206,7 @@ class TinyColor {
 
 int _floatToInt8(double component) => (component * 255.0).round().clamp(0, 255);
 
-Color _toSRGB(Color color) => color.colorSpace == ColorSpace.sRGB
-    ? color
-    : color.withValues(colorSpace: ColorSpace.sRGB);
+Color _toSRGB(Color color) =>
+    color.colorSpace == ColorSpace.sRGB
+        ? color
+        : color.withValues(colorSpace: ColorSpace.sRGB);
