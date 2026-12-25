@@ -117,9 +117,9 @@ class TinyColor {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
     _color = Color.from(
       alpha: _color.a,
-      red: clamp01(_color.r + p),
-      green: clamp01(_color.g + p),
-      blue: clamp01(_color.b + p),
+      red: (_color.r + p).clamp(0.0, 1.0),
+      green: (_color.g + p).clamp(0.0, 1.0),
+      blue: (_color.b + p).clamp(0.0, 1.0),
       colorSpace: _color.colorSpace,
     );
     return this;
