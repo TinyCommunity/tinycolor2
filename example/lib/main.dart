@@ -11,9 +11,7 @@ class TinyColorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'TinyColor2 Example',
-      theme: ThemeData(
-        primarySwatch: Colors.grey,
-      ),
+      theme: ThemeData(primarySwatch: Colors.grey),
       home: const ExamplePage(),
     );
   }
@@ -27,9 +25,7 @@ class ExamplePage extends StatelessWidget {
     final TinyColor tc = TinyColor.fromColor(Colors.blue);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("TinyColor2 Example"),
-      ),
+      appBar: AppBar(title: const Text("TinyColor2 Example")),
       body: ListView(
         children: <Widget>[
           _createListItem(
@@ -106,10 +102,9 @@ Color c = Colors.blue
     required String subtitle,
     required Color color,
     bool showOr = true,
-  }) =>
-      ListTile(
-        title: Text(title),
-        subtitle: Text("${showOr ? "or: " : ""}$subtitle"),
-        trailing: CircleAvatar(backgroundColor: color),
-      );
+  }) => ListTile(
+    title: Text(title),
+    subtitle: Text("${showOr ? "or: " : ""}$subtitle"),
+    trailing: CircleAvatar(backgroundColor: color),
+  );
 }

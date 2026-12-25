@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' show ColorSpace;
 
 import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
@@ -51,13 +50,7 @@ class TinyColor {
     double? red,
     double? green,
     double? blue,
-  }) =>
-      withValues(
-        alpha: alpha,
-        red: red,
-        green: green,
-        blue: blue,
-      );
+  }) => withValues(alpha: alpha, red: red, green: green, blue: blue);
 
   TinyColor withValues({
     double? alpha,
@@ -105,12 +98,10 @@ class TinyColor {
 
   HSLColor toHSLColor() => HSLColor.fromColor(_color);
 
-  String toHex8() {
-    final srgb = _toSRGB(_color);
-    return [srgb.a, srgb.r, srgb.g, srgb.b]
-        .map((c) => _floatToInt8(c).toRadixString(16).padLeft(2, '0'))
-        .join();
-  }
+  String toHex8() =>
+      _toSRGB(_color).toARGB32().toRadixString(16).padLeft(8, '0');
+
+  int toARGB32() => _color.toARGB32();
 
   TinyColor clone() => TinyColor.fromColor(_color);
 
@@ -124,30 +115,12 @@ class TinyColor {
 
   TinyColor brighten([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
-    final srgb = _toSRGB(_color);
-    _color = Color.fromARGB(
-      _floatToInt8(srgb.a),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.r) - (255 * -p).round(),
-        ),
-      ),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.g) - (255 * -p).round(),
-        ),
-      ),
-      math.max(
-        0,
-        math.min(
-          255,
-          _floatToInt8(srgb.b) - (255 * -p).round(),
-        ),
-      ),
+    _color = Color.from(
+      alpha: _color.a,
+      red: (_color.r + p).clamp(0.0, 1.0),
+      green: (_color.g + p).clamp(0.0, 1.0),
+      blue: (_color.b + p).clamp(0.0, 1.0),
+      colorSpace: _color.colorSpace,
     );
     return this;
   }
@@ -160,15 +133,11 @@ class TinyColor {
     return this;
   }
 
-  TinyColor tint([int amount = 10]) => mix(
-        const Color.fromRGBO(255, 255, 255, 1.0),
-        amount,
-      );
+  TinyColor tint([int amount = 10]) =>
+      mix(const Color.fromRGBO(255, 255, 255, 1.0), amount);
 
-  TinyColor shade([int amount = 10]) => mix(
-        const Color.fromRGBO(0, 0, 0, 1.0),
-        amount,
-      );
+  TinyColor shade([int amount = 10]) =>
+      mix(const Color.fromRGBO(0, 0, 0, 1.0), amount);
 
   TinyColor desaturate([int amount = 10]) {
     final p = RangeError.checkValueInInterval(amount, 0, 100, 'amount') / 100;
@@ -237,6 +206,7 @@ class TinyColor {
 
 int _floatToInt8(double component) => (component * 255.0).round().clamp(0, 255);
 
-Color _toSRGB(Color color) => color.colorSpace == ColorSpace.sRGB
-    ? color
-    : color.withValues(colorSpace: ColorSpace.sRGB);
+Color _toSRGB(Color color) =>
+    color.colorSpace == ColorSpace.sRGB
+        ? color
+        : color.withValues(colorSpace: ColorSpace.sRGB);
