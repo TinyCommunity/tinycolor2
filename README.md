@@ -17,7 +17,14 @@ Now you can also use the package to extend the native `Color` class with all the
 
 ### Compatibility
 
-`tinycolor2` `v3.2.1` supports Flutter `3.27.x` (Dart `>=3.6.0 <3.7.0`). For Flutter `<=3.26`, use `v3.1.0`; Flutter `>=3.29.0` will be targeted by `v4.0.0`.
+This branch targets Flutter `>=3.29.0` (Dart `>=3.7.0 <4.0.0`). For Flutter `3.27.x`, use `v3.2.1`; for Flutter `<=3.26`, use `v3.1.0`.
+
+### ColorSpace Contract
+
+- **sRGB conversion:** `.toHex8()`, `.getBrightness()`, and `.mix()` convert inputs to `ColorSpace.sRGB` and compute 8-bit integer channel values.
+- **ColorSpace preservation:** `.brighten()` operates on floating-point components via `Color.from(...)` and preserves the original `ColorSpace`.
+- **`extendedSRGB` caveat:** `.getLuminance()` delegates to Flutter's `Color.computeLuminance()`, which asserts `colorSpace != ColorSpace.extendedSRGB`. Convert to `ColorSpace.sRGB` (for example via `.withValues(colorSpace: ColorSpace.sRGB)`) before calling `.getLuminance()`.
+- **Flutter transform caveat:** In Flutter's `Color._ClampTransform`, converting `ColorSpace.displayP3` back to `ColorSpace.sRGB` clamps components without applying the matrix transform, so round-tripping wide-gamut colors through `sRGB` may not be exact.
 
 ## Constructors
 
@@ -99,6 +106,14 @@ final String hex = TinyColor.fromColor(Colors.white).toHex8(); // "ffffffff"
 final String hex = Colors.white.toHex8(); // "ffffffff"
 ```
 
+#### `.toARGB32()`
+
+Returns a 32-bit ARGB integer representing this color via `Color.toARGB32()`.
+
+```dart
+final int argb = TinyColor.fromColor(Colors.white).toARGB32(); // 0xFFFFFFFF
+```
+
 ### Properties
 
 #### `.isLight()`
@@ -125,7 +140,7 @@ Colors.white.isDark;  // false
 
 #### `.getBrightness()`
 
-Returns the perceived brightness of a color, from `0` to `255`, as defined by [Web Content Accessibility Guidelines (Version 1.0)](https://www.w3.org/TR/AERT#color-contrast).
+Returns the perceived brightness of a color in `ColorSpace.sRGB`, from `0` to `255`, as defined by [Web Content Accessibility Guidelines (Version 1.0)](https://www.w3.org/TR/AERT#color-contrast). Non-sRGB colors are converted to `ColorSpace.sRGB` first.
 
 ```dart
 TinyColor.fromString("#ffffff").getBrightness(); // 255
@@ -136,7 +151,7 @@ Colors.grey.brightness;  // 127
 
 #### `.getLuminance()`
 
-Return the perceived luminance of a color, a shorthand for flutter `Color.computeLuminance()`
+Return the perceived luminance of a color, a shorthand for Flutter's `Color.computeLuminance()`. Note that Flutter asserts `colorSpace != ColorSpace.extendedSRGB`.
 
 ```dart
 TinyColor.fromString("#ffffff").getLuminance();

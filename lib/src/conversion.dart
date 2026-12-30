@@ -4,11 +4,7 @@ import 'package:flutter/painting.dart' show Color, HSLColor, HSVColor;
 import 'package:tinycolor2/src/util.dart';
 
 @Deprecated('Use HSLColor.fromColor() instead.')
-HSLColor rgbToHsl({
-  required double r,
-  required double g,
-  required double b,
-}) {
+HSLColor rgbToHsl({required double r, required double g, required double b}) {
   // ignore: deprecated_member_use_from_same_package
   final double rBound = bound01(r, 255.0);
   // ignore: deprecated_member_use_from_same_package
@@ -75,8 +71,7 @@ HSVColor rgbToHsv({
   required int g,
   required int b,
   required int a,
-}) =>
-    HSVColor.fromColor(Color.fromARGB(a, r, g, b));
+}) => HSVColor.fromColor(Color.fromARGB(a, r, g, b));
 
 double _hue2rgb(double p, double q, double t) {
   double tint = t;
